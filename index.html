@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <script async defer src="https://js.whop.com/static/checkout/loader.js"></script>
   <style>
     :root {
       --bg:        #0a0c0f;
@@ -439,6 +440,116 @@
       .input-row { flex-direction: column; }
       .pw-banner-inner { flex-direction: column; align-items: flex-start; }
       .tool-cta { flex-direction: column; }
+    }
+
+    /* ── FIX HINTS ── */
+    .fix-hint {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: rgba(255,77,106,0.06);
+      border: 1px solid rgba(255,77,106,0.2);
+      border-radius: 3px;
+      font-size: 12px; color: var(--text-dim); line-height: 1.6;
+    }
+    .fix-hint.warn {
+      background: rgba(255,209,102,0.06);
+      border-color: rgba(255,209,102,0.2);
+    }
+    .fix-hint strong { color: var(--text); }
+    .fix-hint code {
+      font-family: var(--mono); font-size: 11px;
+      background: var(--bg); padding: 1px 6px; border-radius: 2px;
+      color: var(--cyan);
+    }
+    .fix-me-btn {
+      display: inline-block; margin-top: 8px;
+      font-family: var(--mono); font-size: 11px;
+      background: var(--amber); color: var(--bg);
+      border: none; padding: 6px 16px; border-radius: 3px;
+      cursor: pointer; font-weight: bold; letter-spacing: 0.5px;
+      transition: opacity 0.2s;
+    }
+    .fix-me-btn:hover { opacity: 0.85; }
+
+    /* ── CHECKOUT MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      width: 100%; max-width: 480px; margin: 1rem;
+      overflow: hidden;
+      animation: fadeIn 0.25s ease;
+    }
+    .modal-header {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-header h3 {
+      font-family: var(--cond); font-size: 1.1rem; font-weight: 700;
+      color: var(--text); letter-spacing: 0.3px;
+    }
+    .modal-close {
+      color: var(--text-mute); cursor: pointer; font-size: 20px;
+      background: none; border: none; padding: 0;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal-body { padding: 1.5rem; }
+    .modal-step { display: none; }
+    .modal-step.active { display: block; }
+    .modal-label {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px;
+      display: block;
+    }
+    .modal-input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border2);
+      color: var(--text); font-family: var(--sans); font-size: 14px;
+      padding: 10px 14px; border-radius: 3px; outline: none;
+      margin-bottom: 1rem; transition: border-color 0.2s;
+    }
+    .modal-input:focus { border-color: var(--amber); }
+    .modal-price-box {
+      background: var(--bg); border: 1px solid var(--border2);
+      border-radius: 3px; padding: 12px 16px; margin-bottom: 1.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-price-label { font-size: 13px; color: var(--text-dim); }
+    .modal-price-amount {
+      font-family: var(--cond); font-size: 1.3rem; font-weight: 700;
+      color: var(--amber);
+    }
+    .modal-domain-display {
+      font-family: var(--mono); font-size: 11px; color: var(--cyan);
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 3px; margin-bottom: 1.2rem;
+      display: block;
+    }
+    .modal-steps-indicator {
+      display: flex; gap: 6px; margin-bottom: 1.2rem;
+    }
+    .modal-step-dot {
+      height: 3px; border-radius: 2px; flex: 1;
+      background: var(--border2); transition: background 0.3s;
+    }
+    .modal-step-dot.active { background: var(--amber); }
+    .modal-note {
+      font-size: 11px; color: var(--text-mute); margin-top: 0.8rem;
+      line-height: 1.5;
+    }
+    #whopCheckoutContainer {
+      min-height: 400px;
+      margin-top: 0.5rem;
+    }
+    #whopCheckoutContainer iframe {
+      border-radius: 4px;
     }
   </style>
 </head>
@@ -975,6 +1086,15 @@ async function checkDNS() {
             <div class="dns-check-name">${spf.detail}</div>
             ${spfRaw ? `<div class="dns-check-record">${escHtml(spfRaw)}</div>` : ''}
             ${spf.includes && spf.includes.length ? `<div class="dns-check-detail">Includes: ${spf.includes.map(i => escHtml(i)).join(', ')}</div>` : ''}
+            ${spf.status === 'fail' ? `<div class="fix-hint">
+              <strong>How to fix:</strong> Add a TXT record to your DNS:<br/>
+              <code>v=spf1 include:spf.protection.outlook.com -all</code><br/>
+              Replace the include value with your mail provider's SPF entry. The <code>-all</code> at the end enforces strict rejection of unauthorized senders.
+              <br/><button class="fix-me-btn" onclick="openCheckout('${escHtml(domain)}', 'SPF')">Fix This For Me — $99</button>
+            </div>` : spf.status === 'warn' ? `<div class="fix-hint warn">
+              <strong>How to improve:</strong> Change <code>~all</code> to <code>-all</code> at the end of your SPF record to enable strict enforcement and stop spoofing attempts.
+              <br/><button class="fix-me-btn" onclick="openCheckout('${escHtml(domain)}', 'SPF')">Fix This For Me — $99</button>
+            </div>` : ''}
           </div>
         </div>
       </div>
@@ -987,6 +1107,15 @@ async function checkDNS() {
             <div class="dns-check-name">${dmarc.detail || 'No DMARC record'}</div>
             ${dmarcRaw ? `<div class="dns-check-record">${escHtml(dmarcRaw)}</div>` : ''}
             ${dmarc.hasRua ? `<div class="dns-check-detail">Reports sent to: ${escHtml(dmarc.rua)}</div>` : dmarc.policy ? '<div class="dns-check-detail" style="color:var(--yellow)">No RUA tag — you won\'t receive DMARC reports</div>' : ''}
+            ${dmarc.status === 'fail' ? `<div class="fix-hint">
+              <strong>How to fix:</strong> Add a TXT record to <code>_dmarc.${escHtml(domain)}</code>:<br/>
+              <code>v=DMARC1; p=quarantine; rua=mailto:dmarc@${escHtml(domain)}; pct=100</code><br/>
+              Start with <code>p=quarantine</code> and move to <code>p=reject</code> once you've confirmed no legitimate mail is being blocked.
+              <br/><button class="fix-me-btn" onclick="openCheckout('${escHtml(domain)}', 'DMARC')">Fix This For Me — $99</button>
+            </div>` : dmarc.status === 'warn' ? `<div class="fix-hint warn">
+              <strong>How to improve:</strong> Upgrade your DMARC policy from <code>p=none</code> to <code>p=quarantine</code> or <code>p=reject</code> to actually enforce the policy and protect your domain from spoofing.
+              <br/><button class="fix-me-btn" onclick="openCheckout('${escHtml(domain)}', 'DMARC')">Fix This For Me — $99</button>
+            </div>` : ''}
           </div>
         </div>
       </div>
@@ -998,7 +1127,11 @@ async function checkDNS() {
           <div class="dns-check-content">
             <div class="dns-check-name">${dkimFound ? 'DKIM public key present' : 'No DKIM record at this selector'}</div>
             ${dkimRaw ? `<div class="dns-check-record" style="font-size:10px">${escHtml(dkimRaw.substring(0,120))}${dkimRaw.length > 120 ? '...' : ''}</div>` : ''}
-            ${!dkimFound ? '<div class="dns-check-detail" style="color:var(--text-dim)">Try selector2 for M365, or check your mail provider for the correct selector name</div>' : ''}
+            ${!dkimFound ? `<div class="dns-check-detail" style="color:var(--text-dim)">Try selector2 for M365, or check your mail provider for the correct selector name</div>
+            <div class="fix-hint">
+              <strong>How to fix:</strong> DKIM requires generating a key pair in your mail provider (e.g. Microsoft 365 Admin Center → Settings → Domains → DKIM) and adding the provided CNAME or TXT record to your DNS. The exact steps depend on your mail platform.
+              <br/><button class="fix-me-btn" onclick="openCheckout('${escHtml(domain)}', 'DKIM')">Fix This For Me — $99</button>
+            </div>` : ''}
           </div>
         </div>
       </div>
@@ -1348,6 +1481,51 @@ function copyText(text) {
   });
 }
 
+// ── CHECKOUT MODAL ───────────────────────────────────────────
+let capturedLeads = [];
+
+function openCheckout(domain, issueType) {
+  const modal = document.getElementById('checkoutModal');
+  document.getElementById('modalDomainDisplay').textContent = `domain: ${domain}`;
+  document.getElementById('modalDomainDisplay2').textContent = `domain: ${domain}`;
+  document.getElementById('modalTitle').textContent = `Fix My ${issueType} — $99`;
+  document.getElementById('modalStep1').classList.add('active');
+  document.getElementById('modalStep2').classList.remove('active');
+  document.getElementById('dot1').classList.add('active');
+  document.getElementById('dot2').classList.remove('active');
+  document.getElementById('leadName').value = '';
+  document.getElementById('leadEmail').value = '';
+  document.getElementById('leadPhone').value = '';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function proceedToPayment() {
+  const name = document.getElementById('leadName').value.trim();
+  const email = document.getElementById('leadEmail').value.trim();
+  const phone = document.getElementById('leadPhone').value.trim();
+  if (!name || !email) { alert('Please enter your name and email to continue.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
+  const domain = document.getElementById('modalDomainDisplay').textContent.replace('domain: ', '');
+  capturedLeads.push({ name, email, phone, domain, timestamp: new Date().toISOString() });
+  console.log('Lead captured:', { name, email, phone, domain });
+  document.getElementById('modalStep1').classList.remove('active');
+  document.getElementById('modalStep2').classList.add('active');
+  document.getElementById('dot1').classList.remove('active');
+  document.getElementById('dot2').classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const overlay = document.getElementById('checkoutModal');
+  if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+});
+
 // ── ENTER KEY SUPPORT ────────────────────────────────────────
 document.getElementById('tenantDomain').addEventListener('keydown', e => { if (e.key === 'Enter') lookupTenant(); });
 document.getElementById('dnsDomain').addEventListener('keydown', e => { if (e.key === 'Enter') checkDNS(); });
@@ -1355,5 +1533,52 @@ document.getElementById('dkimSelector').addEventListener('keydown', e => { if (e
 document.getElementById('whoisDomain').addEventListener('keydown', e => { if (e.key === 'Enter') lookupWhois(); });
 document.getElementById('arinInput').addEventListener('keydown', e => { if (e.key === 'Enter') lookupARIN(); });
 </script>
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">Fix My Email Security</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-steps-indicator">
+        <div class="modal-step-dot active" id="dot1"></div>
+        <div class="modal-step-dot" id="dot2"></div>
+      </div>
+
+      <!-- STEP 1: LEAD CAPTURE -->
+      <div class="modal-step active" id="modalStep1">
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:1.2rem;line-height:1.6;">We'll configure SPF, DMARC, and DKIM for your domain — properly. One-time setup, done right.</p>
+        <span class="modal-domain-display" id="modalDomainDisplay">domain: —</span>
+        <label class="modal-label">Your Name *</label>
+        <input type="text" class="modal-input" id="leadName" placeholder="Jane Smith" />
+        <label class="modal-label">Email Address *</label>
+        <input type="email" class="modal-input" id="leadEmail" placeholder="jane@company.com" />
+        <label class="modal-label">Mobile <span style="color:var(--text-mute);font-weight:300">(optional — for SMS updates)</span></label>
+        <input type="tel" class="modal-input" id="leadPhone" placeholder="+1 (555) 000-0000" />
+        <div class="modal-price-box">
+          <span class="modal-price-label">Email Security Setup — 1 domain</span>
+          <span class="modal-price-amount">$99</span>
+        </div>
+        <button class="btn amber" style="width:100%;padding:12px;" onclick="proceedToPayment()">Next — Secure Payment →</button>
+        <p class="modal-note">🔒 Your information is never sold or shared. By continuing you agree to our <a href="#terms" style="color:var(--cyan-dim)" onclick="closeModal()">Terms of Use</a>.</p>
+      </div>
+
+      <!-- STEP 2: WHOP CHECKOUT -->
+      <div class="modal-step" id="modalStep2">
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:1rem;line-height:1.6;">Almost done! Complete your secure payment below to get your email security configured.</p>
+        <span class="modal-domain-display" id="modalDomainDisplay2">domain: —</span>
+        <div id="whopCheckoutContainer">
+          <div data-whop-checkout-plan-id="plan_sJuO3fMvqyQkb"
+               data-whop-checkout-theme="dark"
+               data-whop-checkout-hide-price="false">
+          </div>
+        </div>
+        <p class="modal-note">✓ Powered by Whop &nbsp;·&nbsp; 256-bit SSL encryption &nbsp;·&nbsp; We'll contact you within 1 business day to schedule your setup.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
