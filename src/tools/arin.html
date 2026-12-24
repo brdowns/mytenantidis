@@ -1,0 +1,25 @@
+  <!-- TOOL 5: ARIN IP LOOKUP -->
+  <div class="tool-card" id="card-arin">
+    <div class="tool-card-header" onclick="toggleCard('arin')">
+      <div class="tool-icon amber">🌐</div>
+      <div class="tool-card-meta">
+        <div class="tool-card-title">IP / ARIN Lookup</div>
+        <div class="tool-card-desc">Identify IP ownership, ASN, org, and abuse contact — enter an IP or a domain</div>
+      </div>
+      <span class="tool-chevron">▾</span>
+    </div>
+    <div class="tool-body">
+      <div class="input-row">
+        <input type="text" class="tool-input" id="arinInput" placeholder="8.8.8.8 or contoso.com" />
+        <button class="btn amber" onclick="lookupARIN()">Lookup</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-mute);margin-bottom:1rem;font-family:var(--mono);">
+        Enter an IPv4/IPv6 address or a domain name — domains will be resolved to their IP first
+      </div>
+      <div class="result-box" id="arinResult"></div>
+      <div class="tool-cta" id="arinCta">
+        <div class="tool-cta-text">Correlate IP threat data with <strong>client endpoints and alerts</strong> in one place.</div>
+        <a class="tool-cta-link" href="https://augurbi.com" target="_blank">Explore Augur →</a>
+      </div>
+    </div>
+  </div>

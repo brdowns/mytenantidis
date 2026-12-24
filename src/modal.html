@@ -1,0 +1,45 @@
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">Fix My Email Security</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-steps-indicator">
+        <div class="modal-step-dot active" id="dot1"></div>
+        <div class="modal-step-dot" id="dot2"></div>
+      </div>
+
+      <!-- STEP 1: LEAD CAPTURE -->
+      <div class="modal-step active" id="modalStep1">
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:1.2rem;line-height:1.6;">We'll configure SPF, DMARC, and DKIM for your domain — properly. One-time setup, done right.</p>
+        <span class="modal-domain-display" id="modalDomainDisplay">domain: —</span>
+        <label class="modal-label">Your Name *</label>
+        <input type="text" class="modal-input" id="leadName" placeholder="Jane Smith" />
+        <label class="modal-label">Email Address *</label>
+        <input type="email" class="modal-input" id="leadEmail" placeholder="jane@company.com" />
+        <label class="modal-label">Mobile <span style="color:var(--text-mute);font-weight:300">(optional — for SMS updates)</span></label>
+        <input type="tel" class="modal-input" id="leadPhone" placeholder="+1 (555) 000-0000" />
+        <div class="modal-price-box">
+          <span class="modal-price-label">Email Security Setup — 1 domain</span>
+          <span class="modal-price-amount">$99</span>
+        </div>
+        <button class="btn amber" style="width:100%;padding:12px;" onclick="proceedToPayment()">Next — Secure Payment →</button>
+        <p class="modal-note">🔒 Your information is never sold or shared. By continuing you agree to our <a href="/terms/" target="_blank" style="color:var(--cyan-dim)">Terms of Use</a>.</p>
+      </div>
+
+      <!-- STEP 2: WHOP CHECKOUT -->
+      <div class="modal-step" id="modalStep2">
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:1rem;line-height:1.6;">Almost done! Complete your secure payment below to get your email security configured.</p>
+        <span class="modal-domain-display" id="modalDomainDisplay2">domain: —</span>
+        <div id="whopCheckoutContainer">
+          <div data-whop-checkout-plan-id="plan_sJuO3fMvqyQkb"
+               data-whop-checkout-theme="dark"
+               data-whop-checkout-hide-price="false">
+          </div>
+        </div>
+        <p class="modal-note">✓ Powered by Whop &nbsp;·&nbsp; 256-bit SSL encryption &nbsp;·&nbsp; We'll contact you within 1 business day to schedule your setup.</p>
+      </div>
+    </div>
+  </div>
+</div>

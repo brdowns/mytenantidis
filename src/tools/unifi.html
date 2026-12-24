@@ -1,0 +1,39 @@
+  <!-- TOOL 3: UNIFI FIRMWARE -->
+  <div class="tool-card" id="card-unifi">
+    <div class="tool-card-header" onclick="toggleCard('unifi')">
+      <div class="tool-icon green">📡</div>
+      <div class="tool-card-meta">
+        <div class="tool-card-title">UniFi Firmware Checker</div>
+        <div class="tool-card-desc">Look up the latest stable release firmware for any UniFi device</div>
+      </div>
+      <span class="tool-chevron">▾</span>
+    </div>
+    <div class="tool-body">
+      <div class="unifi-grid">
+        <div>
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;font-family:var(--mono);">PRODUCT LINE</div>
+          <select class="tool-select tool-input" id="unifiLine" onchange="updateUnifiModels()" style="width:100%">
+            <option value="">— Select —</option>
+            <option value="gateway">Gateways (UDM/UCG/USG)</option>
+            <option value="switch">Switches (USW)</option>
+            <option value="ap">Access Points (UAP)</option>
+            <option value="nvr">Protect NVRs (UNVR)</option>
+          </select>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;font-family:var(--mono);">MODEL</div>
+          <select class="tool-select tool-input" id="unifiModel" style="width:100%">
+            <option value="">— Select line first —</option>
+          </select>
+        </div>
+      </div>
+      <div class="input-row">
+        <button class="btn green" onclick="checkUnifiFirmware()" style="width:100%">Check Firmware</button>
+      </div>
+      <div class="result-box" id="unifiResult"></div>
+      <div class="tool-cta" id="unifiCta">
+        <div class="tool-cta-text">Managing <strong>UniFi across multiple client sites</strong>? Track config drift automatically.</div>
+        <a class="tool-cta-link" href="https://speciphi.com" target="_blank">Explore Speciphi →</a>
+      </div>
+    </div>
+  </div>

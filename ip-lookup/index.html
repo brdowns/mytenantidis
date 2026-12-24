@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP Address Owner Lookup — ARIN, ASN and Abuse Contact</title>
+  <meta name="description" content="Find out who owns an IP address: network name, organization, ASN, location and abuse contact. Enter an IP or a domain. Free, no account." />
+  <link rel="canonical" href="https://mytenantidis.com/ip-lookup/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="mytenantidis.com" />
+  <meta property="og:title" content="IP Address Owner Lookup — ARIN, ASN and Abuse Contact" />
+  <meta property="og:description" content="Find out who owns an IP address: network name, organization, ASN, location and abuse contact. Enter an IP or a domain. Free, no account." />
+  <meta property="og:url" content="https://mytenantidis.com/ip-lookup/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script async defer src="https://js.whop.com/static/checkout/loader.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="/">
+    <div class="nav-logo">MT</div>
+    <span class="nav-name">my<span>tenantid</span>is.com</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Tenant ID</a></li>
+    <li><a href="/spf-dmarc-dkim-checker/">Email Security</a></li>
+    <li><a href="/unifi-firmware-checker/">UniFi Firmware</a></li>
+    <li><a href="/whois-lookup/">WHOIS</a></li>
+    <li><a href="/ip-lookup/" class="active" aria-current="page">IP Lookup</a></li>
+    <li><a href="https://palladiumworks.com" target="_blank" rel="noopener" class="nav-pw-link">Palladium Works ↗</a></li>
+  </ul>
+</nav>
+
+<section class="hero hero-tool">
+  <div class="hero-eyebrow">IP Intelligence</div>
+  <h1>IP Address <span>Owner Lookup</span></h1>
+  <p>Enter an IPv4 or IPv6 address, or a domain, to see which network and organization it belongs to.</p>
+</section>
+
+<section class="tools-section" id="tools" style="margin-top:0;">
+  <!-- TOOL 5: ARIN IP LOOKUP -->
+  <div class="tool-card open" id="card-arin">
+    <div class="tool-card-header" onclick="toggleCard('arin')">
+      <div class="tool-icon amber">🌐</div>
+      <div class="tool-card-meta">
+        <div class="tool-card-title">IP / ARIN Lookup</div>
+        <div class="tool-card-desc">Identify IP ownership, ASN, org, and abuse contact — enter an IP or a domain</div>
+      </div>
+      <span class="tool-chevron">▾</span>
+    </div>
+    <div class="tool-body">
+      <div class="input-row">
+        <input type="text" class="tool-input" id="arinInput" placeholder="8.8.8.8 or contoso.com" />
+        <button class="btn amber" onclick="lookupARIN()">Lookup</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-mute);margin-bottom:1rem;font-family:var(--mono);">
+        Enter an IPv4/IPv6 address or a domain name — domains will be resolved to their IP first
+      </div>
+      <div class="result-box" id="arinResult"></div>
+      <div class="tool-cta" id="arinCta">
+        <div class="tool-cta-text">Correlate IP threat data with <strong>client endpoints and alerts</strong> in one place.</div>
+        <a class="tool-cta-link" href="https://augurbi.com" target="_blank">Explore Augur →</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="pw-banner">
+  <div class="pw-banner-inner" id="pwBanner">
+    <div class="pw-banner-left">
+      <span class="pw-banner-badge">PALLADIUM WORKS</span>
+      <span class="pw-banner-text" id="pwBannerText"><strong>Augur</strong> — Natural language business intelligence across HaloPSA, NinjaRMM, and QBO. Know your MSP numbers.</span>
+    </div>
+    <a class="pw-banner-cta" id="pwBannerCta" href="https://augurbi.com" target="_blank" rel="noopener">Explore Augur →</a>
+  </div>
+</div>
+
+<section class="legal-section">
+  <h2>How it works</h2>
+  <p>A domain is first resolved to its IP address. The checker then asks ARIN's RDAP service for the registered network and organization, and ipapi.co for the ASN and approximate location. Both requests go straight from your browser.</p>
+  <h2>Common questions</h2>
+  <h3>What is an ASN?</h3>
+  <p>An autonomous system number identifies the network that announces an IP range to the internet. It tells you whether an address belongs to an ISP, a cloud provider or a company's own network.</p>
+  <h3>How accurate is the location?</h3>
+  <p>City-level location for an IP address is an estimate and is often wrong for mobile, VPN and cloud addresses. The owning network and ASN are reliable.</p>
+  <h3>What is the abuse contact for?</h3>
+  <p>It is the address the network operator publishes for reports of spam, attacks or compromised hosts coming from its range.</p>
+</section>
+
+<section class="legal-section more-tools">
+  <h2>More free tools</h2>
+  <div class="more-tools-grid">
+    <a class="more-tool" href="/"><strong>Azure Tenant ID Lookup</strong><span>Find any Microsoft 365 tenant ID by domain name.</span></a>
+    <a class="more-tool" href="/spf-dmarc-dkim-checker/"><strong>SPF, DMARC & DKIM Checker</strong><span>Check SPF, DMARC, DKIM and MX records for any domain in one pass.</span></a>
+    <a class="more-tool" href="/unifi-firmware-checker/"><strong>UniFi Firmware Checker</strong><span>Look up the latest stable firmware for any UniFi device.</span></a>
+    <a class="more-tool" href="/whois-lookup/"><strong>WHOIS / RDAP Lookup</strong><span>Registrar, expiry date, nameservers and registrant for any domain.</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">my<span>tenantid</span>is.com</div>
+      <p>Free diagnostic tools for IT professionals and MSPs. Built and maintained by Palladium Works.</p>
+    </div>
+    <div class="footer-links-col">
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="/">Azure Tenant ID Lookup</a></li>
+        <li><a href="/spf-dmarc-dkim-checker/">SPF, DMARC & DKIM Checker</a></li>
+        <li><a href="/unifi-firmware-checker/">UniFi Firmware Checker</a></li>
+        <li><a href="/whois-lookup/">WHOIS / RDAP Lookup</a></li>
+        <li><a href="/ip-lookup/">IP / ARIN Lookup</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Palladium Works</h4>
+      <ul>
+        <li><a href="https://augurbi.com" target="_blank" rel="noopener">Augur — MSP BI</a></li>
+        <li><a href="https://revsyncmsp.com" target="_blank" rel="noopener">RevSync — Billing</a></li>
+        <li><a href="https://speciphi.com" target="_blank" rel="noopener">Speciphi — UniFi Gov</a></li>
+        <li><a href="https://palisadenac.com" target="_blank" rel="noopener">Palisade — NAC</a></li>
+        <li><a href="https://mitsaim.com" target="_blank" rel="noopener">MITSAIM — AI Advisory</a></li>
+        <li><a href="https://palladiumworks.com" target="_blank" rel="noopener">palladiumworks.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/#about">About</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Palladium Networks Inc. — All rights reserved.</span>
+    <span class="footer-pw">A <a href="https://palladiumworks.com" target="_blank" rel="noopener">Palladium Works</a> property</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+
+</body>
+</html>
