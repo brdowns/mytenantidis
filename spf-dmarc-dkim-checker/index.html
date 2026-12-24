@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPF, DMARC & DKIM Checker — Free Email Security Lookup</title>
+  <meta name="description" content="Check a domain's SPF, DMARC, DKIM and MX records in one pass. Free, runs in your browser, no account. See what is missing and how to fix it." />
+  <link rel="canonical" href="https://mytenantidis.com/spf-dmarc-dkim-checker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="mytenantidis.com" />
+  <meta property="og:title" content="SPF, DMARC & DKIM Checker — Free Email Security Lookup" />
+  <meta property="og:description" content="Check a domain's SPF, DMARC, DKIM and MX records in one pass. Free, runs in your browser, no account. See what is missing and how to fix it." />
+  <meta property="og:url" content="https://mytenantidis.com/spf-dmarc-dkim-checker/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script async defer src="https://js.whop.com/static/checkout/loader.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="/">
+    <div class="nav-logo">MT</div>
+    <span class="nav-name">my<span>tenantid</span>is.com</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Tenant ID</a></li>
+    <li><a href="/spf-dmarc-dkim-checker/" class="active" aria-current="page">Email Security</a></li>
+    <li><a href="/unifi-firmware-checker/">UniFi Firmware</a></li>
+    <li><a href="/whois-lookup/">WHOIS</a></li>
+    <li><a href="/ip-lookup/">IP Lookup</a></li>
+    <li><a href="https://palladiumworks.com" target="_blank" rel="noopener" class="nav-pw-link">Palladium Works ↗</a></li>
+  </ul>
+</nav>
+
+<section class="hero hero-tool">
+  <div class="hero-eyebrow">Email Security</div>
+  <h1>SPF, DMARC and <span>DKIM Checker</span></h1>
+  <p>Enter a domain to see whether its email is protected against spoofing, and exactly which record needs work.</p>
+</section>
+
+<section class="tools-section" id="tools" style="margin-top:0;">
+  <!-- TOOL 2: DNS / EMAIL SECURITY -->
+  <div class="tool-card open" id="card-dns">
+    <div class="tool-card-header" onclick="toggleCard('dns')">
+      <div class="tool-icon amber">🛡️</div>
+      <div class="tool-card-meta">
+        <div class="tool-card-title">DNS & Email Security Checker</div>
+        <div class="tool-card-desc">Analyze SPF, DMARC, DKIM, MX, and overall email posture in one shot</div>
+      </div>
+      <span class="tool-chevron">▾</span>
+    </div>
+    <div class="tool-body">
+      <div class="input-row">
+        <input type="text" class="tool-input" id="dnsDomain" placeholder="contoso.com" />
+        <input type="text" class="tool-input" id="dkimSelector" placeholder="DKIM selector (e.g. selector1)" style="max-width:220px" />
+        <button class="btn amber" onclick="checkDNS()">Analyze</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-mute);margin-bottom:1rem;font-family:var(--mono);">
+        Common M365 DKIM selectors: selector1, selector2
+      </div>
+      <div class="result-box" id="dnsResult"></div>
+      <div class="tool-cta" id="dnsCta">
+        <div class="tool-cta-text">Want <strong>continuous DNS monitoring</strong> for all your clients?</div>
+        <a class="tool-cta-link" href="https://augurbi.com" target="_blank">Explore Augur →</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="pw-banner">
+  <div class="pw-banner-inner" id="pwBanner">
+    <div class="pw-banner-left">
+      <span class="pw-banner-badge">PALLADIUM WORKS</span>
+      <span class="pw-banner-text" id="pwBannerText"><strong>Augur</strong> — Natural language business intelligence across HaloPSA, NinjaRMM, and QBO. Know your MSP numbers.</span>
+    </div>
+    <a class="pw-banner-cta" id="pwBannerCta" href="https://augurbi.com" target="_blank" rel="noopener">Explore Augur →</a>
+  </div>
+</div>
+
+<section class="legal-section">
+  <h2>What this checks</h2>
+  <h3>SPF</h3>
+  <p>SPF is a TXT record that lists the servers allowed to send mail for a domain. The checker reads the record, shows each mechanism, and flags the common problems: no record at all, more than one record, and a policy that ends in <code>+all</code> or <code>?all</code> and so stops nothing.</p>
+  <h3>DMARC</h3>
+  <p>DMARC is a TXT record at <code>_dmarc.yourdomain</code> that tells receiving servers what to do with mail that fails SPF and DKIM. A policy of <code>p=none</code> only reports. <code>p=quarantine</code> and <code>p=reject</code> are the settings that stop spoofed mail.</p>
+  <h3>DKIM</h3>
+  <p>DKIM signs outgoing mail with a key published in DNS under a selector. Selectors cannot be listed from outside, so enter the one you use. Microsoft 365 uses <code>selector1</code> and <code>selector2</code>. Google Workspace uses <code>google</code> by default.</p>
+  <h3>MX</h3>
+  <p>MX records show where mail for the domain is delivered, which tells you who hosts the mailboxes.</p>
+  <h2>Common questions</h2>
+  <h3>Do I need all three?</h3>
+  <p>Yes. SPF and DKIM each prove a message is genuine in a different way, and DMARC is what tells receivers to act when both fail. Google and Yahoo require all three from bulk senders.</p>
+  <h3>Is it safe to go straight to p=reject?</h3>
+  <p>Usually not. Start at <code>p=none</code> with a reporting address, confirm every legitimate sender passes, then move to quarantine and reject.</p>
+  <h3>Where do the results come from?</h3>
+  <p>Your browser queries Cloudflare's public DNS-over-HTTPS resolver directly. The domain you enter is not sent to our servers.</p>
+</section>
+
+<section class="legal-section more-tools">
+  <h2>More free tools</h2>
+  <div class="more-tools-grid">
+    <a class="more-tool" href="/"><strong>Azure Tenant ID Lookup</strong><span>Find any Microsoft 365 tenant ID by domain name.</span></a>
+    <a class="more-tool" href="/unifi-firmware-checker/"><strong>UniFi Firmware Checker</strong><span>Look up the latest stable firmware for any UniFi device.</span></a>
+    <a class="more-tool" href="/whois-lookup/"><strong>WHOIS / RDAP Lookup</strong><span>Registrar, expiry date, nameservers and registrant for any domain.</span></a>
+    <a class="more-tool" href="/ip-lookup/"><strong>IP / ARIN Lookup</strong><span>IP ownership, ASN, organization and abuse contact for an IP or domain.</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">my<span>tenantid</span>is.com</div>
+      <p>Free diagnostic tools for IT professionals and MSPs. Built and maintained by Palladium Works.</p>
+    </div>
+    <div class="footer-links-col">
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="/">Azure Tenant ID Lookup</a></li>
+        <li><a href="/spf-dmarc-dkim-checker/">SPF, DMARC & DKIM Checker</a></li>
+        <li><a href="/unifi-firmware-checker/">UniFi Firmware Checker</a></li>
+        <li><a href="/whois-lookup/">WHOIS / RDAP Lookup</a></li>
+        <li><a href="/ip-lookup/">IP / ARIN Lookup</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Palladium Works</h4>
+      <ul>
+        <li><a href="https://augurbi.com" target="_blank" rel="noopener">Augur — MSP BI</a></li>
+        <li><a href="https://revsyncmsp.com" target="_blank" rel="noopener">RevSync — Billing</a></li>
+        <li><a href="https://speciphi.com" target="_blank" rel="noopener">Speciphi — UniFi Gov</a></li>
+        <li><a href="https://palisadenac.com" target="_blank" rel="noopener">Palisade — NAC</a></li>
+        <li><a href="https://mitsaim.com" target="_blank" rel="noopener">MITSAIM — AI Advisory</a></li>
+        <li><a href="https://palladiumworks.com" target="_blank" rel="noopener">palladiumworks.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/#about">About</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Palladium Networks Inc. — All rights reserved.</span>
+    <span class="footer-pw">A <a href="https://palladiumworks.com" target="_blank" rel="noopener">Palladium Works</a> property</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">Fix My Email Security</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-steps-indicator">
+        <div class="modal-step-dot active" id="dot1"></div>
+        <div class="modal-step-dot" id="dot2"></div>
+      </div>
+
+      <!-- STEP 1: LEAD CAPTURE -->
+      <div class="modal-step active" id="modalStep1">
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:1.2rem;line-height:1.6;">We'll configure SPF, DMARC, and DKIM for your domain — properly. One-time setup, done right.</p>
+        <span class="modal-domain-display" id="modalDomainDisplay">domain: —</span>
+        <label class="modal-label">Your Name *</label>
+        <input type="text" class="modal-input" id="leadName" placeholder="Jane Smith" />
+        <label class="modal-label">Email Address *</label>
+        <input type="email" class="modal-input" id="leadEmail" placeholder="jane@company.com" />
+        <label class="modal-label">Mobile <span style="color:var(--text-mute);font-weight:300">(optional — for SMS updates)</span></label>
+        <input type="tel" class="modal-input" id="leadPhone" placeholder="+1 (555) 000-0000" />
+        <div class="modal-price-box">
+          <span class="modal-price-label">Email Security Setup — 1 domain</span>
+          <span class="modal-price-amount">$99</span>
+        </div>
+        <button class="btn amber" style="width:100%;padding:12px;" onclick="proceedToPayment()">Next — Secure Payment →</button>
+        <p class="modal-note">🔒 Your information is never sold or shared. By continuing you agree to our <a href="/terms/" target="_blank" style="color:var(--cyan-dim)">Terms of Use</a>.</p>
+      </div>
+
+      <!-- STEP 2: WHOP CHECKOUT -->
+      <div class="modal-step" id="modalStep2">
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:1rem;line-height:1.6;">Almost done! Complete your secure payment below to get your email security configured.</p>
+        <span class="modal-domain-display" id="modalDomainDisplay2">domain: —</span>
+        <div id="whopCheckoutContainer">
+          <div data-whop-checkout-plan-id="plan_sJuO3fMvqyQkb"
+               data-whop-checkout-theme="dark"
+               data-whop-checkout-hide-price="false">
+          </div>
+        </div>
+        <p class="modal-note">✓ Powered by Whop &nbsp;·&nbsp; 256-bit SSL encryption &nbsp;·&nbsp; We'll contact you within 1 business day to schedule your setup.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

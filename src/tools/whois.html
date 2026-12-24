@@ -1,0 +1,22 @@
+  <!-- TOOL 4: WHOIS / RDAP -->
+  <div class="tool-card" id="card-whois">
+    <div class="tool-card-header" onclick="toggleCard('whois')">
+      <div class="tool-icon cyan">🔍</div>
+      <div class="tool-card-meta">
+        <div class="tool-card-title">WHOIS / RDAP Lookup</div>
+        <div class="tool-card-desc">Domain registration info — registrar, expiry, nameservers, registrant via RDAP</div>
+      </div>
+      <span class="tool-chevron">▾</span>
+    </div>
+    <div class="tool-body">
+      <div class="input-row">
+        <input type="text" class="tool-input" id="whoisDomain" placeholder="contoso.com" />
+        <button class="btn" onclick="lookupWhois()">Lookup</button>
+      </div>
+      <div class="result-box" id="whoisResult"></div>
+      <div class="tool-cta" id="whoisCta">
+        <div class="tool-cta-text">Track domain expiry and DNS posture across <strong>all your clients automatically</strong>.</div>
+        <a class="tool-cta-link" href="https://augurbi.com" target="_blank">Explore Augur →</a>
+      </div>
+    </div>
+  </div>

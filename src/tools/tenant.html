@@ -1,0 +1,22 @@
+  <!-- TOOL 1: TENANT ID -->
+  <div class="tool-card open" id="card-tenant">
+    <div class="tool-card-header" onclick="toggleCard('tenant')">
+      <div class="tool-icon cyan">🔑</div>
+      <div class="tool-card-meta">
+        <div class="tool-card-title">Azure Tenant ID Lookup</div>
+        <div class="tool-card-desc">Find any Microsoft 365 tenant ID by domain name — instantly</div>
+      </div>
+      <span class="tool-chevron">▾</span>
+    </div>
+    <div class="tool-body">
+      <div class="input-row">
+        <input type="text" class="tool-input" id="tenantDomain" placeholder="contoso.com" />
+        <button class="btn" onclick="lookupTenant()">Lookup</button>
+      </div>
+      <div class="result-box" id="tenantResult"></div>
+      <div class="tool-cta" id="tenantCta">
+        <div class="tool-cta-text">Need <strong>Microsoft 365 insights</strong> across all your clients?</div>
+        <a class="tool-cta-link" href="https://augurbi.com" target="_blank">Explore Augur →</a>
+      </div>
+    </div>
+  </div>

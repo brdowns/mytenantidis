@@ -1,0 +1,26 @@
+  <!-- TOOL 2: DNS / EMAIL SECURITY -->
+  <div class="tool-card" id="card-dns">
+    <div class="tool-card-header" onclick="toggleCard('dns')">
+      <div class="tool-icon amber">🛡️</div>
+      <div class="tool-card-meta">
+        <div class="tool-card-title">DNS & Email Security Checker</div>
+        <div class="tool-card-desc">Analyze SPF, DMARC, DKIM, MX, and overall email posture in one shot</div>
+      </div>
+      <span class="tool-chevron">▾</span>
+    </div>
+    <div class="tool-body">
+      <div class="input-row">
+        <input type="text" class="tool-input" id="dnsDomain" placeholder="contoso.com" />
+        <input type="text" class="tool-input" id="dkimSelector" placeholder="DKIM selector (e.g. selector1)" style="max-width:220px" />
+        <button class="btn amber" onclick="checkDNS()">Analyze</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-mute);margin-bottom:1rem;font-family:var(--mono);">
+        Common M365 DKIM selectors: selector1, selector2
+      </div>
+      <div class="result-box" id="dnsResult"></div>
+      <div class="tool-cta" id="dnsCta">
+        <div class="tool-cta-text">Want <strong>continuous DNS monitoring</strong> for all your clients?</div>
+        <a class="tool-cta-link" href="https://augurbi.com" target="_blank">Explore Augur →</a>
+      </div>
+    </div>
+  </div>
