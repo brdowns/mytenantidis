@@ -641,10 +641,11 @@ function copyText(text) {
 }
 
 // ── CHECKOUT MODAL ───────────────────────────────────────────
-let capturedLeads = [];
+let checkoutIssue = '';
 
 function openCheckout(domain, issueType) {
   const modal = document.getElementById('checkoutModal');
+  checkoutIssue = issueType;
   document.getElementById('modalDomainDisplay').textContent = `domain: ${domain}`;
   document.getElementById('modalDomainDisplay2').textContent = `domain: ${domain}`;
   document.getElementById('modalTitle').textContent = `Fix My ${issueType} — $99`;
@@ -655,6 +656,7 @@ function openCheckout(domain, issueType) {
   document.getElementById('leadName').value = '';
   document.getElementById('leadEmail').value = '';
   document.getElementById('leadPhone').value = '';
+  document.getElementById('leadCompany').value = '';
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -671,8 +673,15 @@ function proceedToPayment() {
   if (!name || !email) { alert('Please enter your name and email to continue.'); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
   const domain = document.getElementById('modalDomainDisplay').textContent.replace('domain: ', '');
-  capturedLeads.push({ name, email, phone, domain, timestamp: new Date().toISOString() });
-  console.log('Lead captured:', { name, email, phone, domain });
+  // Hand the request to our CRM. Payment never waits on this: if it fails,
+  // the buyer still reaches checkout and Whop still collects their email.
+  const company = document.getElementById('leadCompany').value;
+  fetch('/api/lead', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, phone, domain, issue: checkoutIssue, company }),
+    keepalive: true,
+  }).catch(() => {});
   document.getElementById('modalStep1').classList.remove('active');
   document.getElementById('modalStep2').classList.add('active');
   document.getElementById('dot1').classList.remove('active');
