@@ -284,6 +284,19 @@ ${src(`legal/${slug}.html`)}
 ${moreTools(path)}${footer}${tail(false)}`);
 }
 
+// ── 404: Cloudflare Pages serves this, with a 404 status, for unknown paths ──
+out('404.html', `${head({
+  title: 'Page not found — mytenantidis.com',
+  description: 'That page does not exist. Try one of the free lookup tools.',
+  path: '/404',
+}).replace(/^.*rel="canonical".*$/m, '  <meta name="robots" content="noindex" />')}${nav('')}
+<section class="legal-section">
+  <h1 class="legal-h1">Page not found</h1>
+  <p>There is nothing at this address. It may have moved, or the link may be mistyped.</p>
+  <p><a href="/">Go to the Tenant ID lookup</a>, or pick a tool below.</p>
+</section>
+${moreTools('')}${footer}${tail(false)}`);
+
 // ── Assets, sitemap, robots ────────────────────────────────────────────────
 out('assets/site.css', css);
 out('assets/site.js', js);
