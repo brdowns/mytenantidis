@@ -293,7 +293,7 @@ out('404.html', `${head({
 <section class="legal-section">
   <h1 class="legal-h1">Page not found</h1>
   <p>There is nothing at this address. It may have moved, or the link may be mistyped.</p>
-  <p><a href="/">Go to the Tenant ID lookup</a>, or pick a tool below.</p>
+  <p><a href="/" style="color:var(--cyan)">Go to the Tenant ID lookup</a>, or pick a tool below.</p>
 </section>
 ${moreTools('')}${footer}${tail(false)}`);
 
